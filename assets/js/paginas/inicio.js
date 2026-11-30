@@ -105,8 +105,8 @@
     const seloTexto = produto.selo || (produto.imagem.tipo === 'mockup' ? 'Imagem ilustrativa' : null);
     const classeSituacao = produto.situacao === 'em-desenvolvimento' ? ' cartao--em-breve' : produto.situacao === 'indisponivel' ? ' cartao--em-breve cartao--indisponivel' : '';
     return el('article', { class: 'cartao' + classeSituacao + (produto.lancamento ? ' card_lancamento' : ''), dataset: { categoria: produto.categoria, chave: produto.slug } },
+      seloTexto ? el('span', { class: 'selo-anuncio' + (produto.selo ? ' selo-anuncio--oficial' : ''), text: seloTexto }) : null,
       el('div', { class: 'cartao__midia' + (produto.imagem.fundo === 'claro' ? ' cartao__midia--clara' : '') },
-        seloTexto ? el('span', { class: 'selo' + (produto.selo ? ' selo--oficial' : ''), text: seloTexto }) : null,
         el('img', { src: LOJA.imagemProduto(produto), alt: produto.imagem.alt, loading: 'lazy', decoding: 'async', width: '800', height: '600' }),
         avisoSituacao(produto),
         el('span', { class: 'cartao__faixa', 'aria-hidden': 'true' })),

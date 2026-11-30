@@ -170,7 +170,7 @@ with sync_playwright() as p:
     pg.goto(BASE + "pages/produto.html#kit-oficial-everest"); pg.wait_for_timeout(300)
     chip_m = '[data-tam-adulto] .tamanho-chip[data-valor="M"]'
     ga = pg.evaluate("[LOJA.gradeArdos.nome, LOJA.gradeArdos.versao, ['galeria','pedido','atletas','medidas'].every(k => !!LOJA.gradeArdos[k])]")
-    checar(ga == ["grade_ardos", "v1.0.0", True], f"componente grade_ardos v1.0.0 com galeria, pedido, atletas e medidas ({ga})")
+    checar(ga == ["grade_ardos", "v1.1.0", True], f"componente grade_ardos v1.1.0 com galeria, pedido, atletas e medidas ({ga})")
     pg.hover(chip_m); pg.wait_for_timeout(450)
     dica_ok = pg.eval_on_selector("#dica-tamanhos", "d => getComputedStyle(d).opacity === '1' && d.textContent.includes('Monte seu pedido')")
     cor = pg.eval_on_selector("#dica-tamanhos", "d => getComputedStyle(d).color")
@@ -264,6 +264,17 @@ with sync_playwright() as p:
     pg.mouse.wheel(0, -300); pg.wait_for_timeout(500)
     checar("topo--escondido" not in pg.get_attribute(".topo", "class"), "cabeçalho volta ao rolar para cima")
     ctx.close()
+    # Selo do anúncio acima da foto, encostando só no canto direito (celular e computador)
+    for largura in (390, 820, 1280):
+        ctx = nav.new_context(viewport={"width": largura, "height": 900}); pg = ctx.new_page()
+        pg.goto(BASE + "index.html"); pg.wait_for_timeout(2600)
+        pg.evaluate("document.querySelector('#produtos').scrollIntoView({behavior:'instant'})"); pg.wait_for_timeout(1500)
+        medidas = pg.eval_on_selector_all(".cartao .selo-anuncio", """ss => ss.map(s => { const c = s.closest('.cartao'), m = c.querySelector('.cartao__midia').getBoundingClientRect(), r = s.getBoundingClientRect();
+            return { dentroFoto: Math.max(0, r.bottom - m.top), altura: r.height, acima: m.top - r.top, direita: m.right - r.right, larguraFoto: m.width, largura: r.width }; })""")
+        ok = all(x["acima"] > 0 and x["dentroFoto"] <= x["altura"] * 0.55 and 0 <= x["direita"] <= 24 and x["largura"] < x["larguraFoto"] * 0.75 for x in medidas)
+        checar(len(medidas) == 7 and ok, f"{largura}px: selo acima da foto, só metade no canto direito ({len(medidas)} selos)")
+        if largura in (390, 1280): pg.locator("[data-vitrine]").screenshot(path=f"{OUT}/selo_{largura}.png")
+        ctx.close()
     # Celular: menu
     ctx = nav.new_context(viewport={"width": 390, "height": 844}, has_touch=True); pg = ctx.new_page()
     pg.goto(BASE + "index.html"); pg.click(".topo__menu")

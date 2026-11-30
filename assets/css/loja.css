@@ -149,7 +149,7 @@ html.com-abertura .abertura { display: block; position: fixed; inset: 0; z-index
 .catalogo__contagem { margin: var(--esp-3) 0 0; color: var(--cor-texto-suave); font-size: .95rem; }
 
 .vitrine { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--esp-5); perspective: 1200px; }
-.cartao { position: relative; display: flex; flex-direction: column; background: #fff; border: 1px solid var(--cor-linha); border-radius: var(--raio-grande); overflow: hidden;
+.cartao { position: relative; display: flex; flex-direction: column; background: #fff; border: 1px solid var(--cor-linha); border-radius: var(--raio-grande); overflow: visible; /* o selo do anúncio sai pela borda de cima */
   transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--ty, 0));
   transition: transform var(--tempo) var(--curva), box-shadow var(--tempo) var(--curva), border-color var(--tempo); will-change: transform; }
 .cartao:hover, .cartao:focus-within { --ty: -6px; box-shadow: var(--sombra-alta); border-color: transparent; }
@@ -157,7 +157,7 @@ html.com-abertura .abertura { display: block; position: fixed; inset: 0; z-index
 .vitrine.revelar .cartao { opacity: 0; transform: translateY(28px) scale(.98); }
 .vitrine.revelar .cartao.visivel { opacity: 1; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--ty, 0)); transition: opacity var(--tempo-lento) var(--curva) calc(var(--i, 0) * 70ms), transform var(--tempo-lento) var(--curva) calc(var(--i, 0) * 70ms), box-shadow var(--tempo); }
 .vitrine.revelar .cartao.visivel.pronto { transition: transform var(--tempo) var(--curva), box-shadow var(--tempo) var(--curva), border-color var(--tempo); }
-.cartao__midia { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--cor-estudio); }
+.cartao__midia { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--cor-estudio); border-radius: calc(var(--raio-grande) - 1px) calc(var(--raio-grande) - 1px) 0 0; }
 .cartao__midia--clara { background: #ececec; }
 .cartao__midia img { width: 100%; height: 100%; object-fit: contain; transition: transform var(--tempo-lento) var(--curva); }
 .cartao:hover .cartao__midia img { transform: scale(1.06); }
@@ -167,8 +167,7 @@ html.com-abertura .abertura { display: block; position: fixed; inset: 0; z-index
 .cartao:hover .cartao__midia::after { transform: translateX(120%); transition: transform 900ms var(--curva); }
 .cartao__faixa { position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: linear-gradient(90deg, var(--everest-bordo) 0 50%, var(--everest-azul) 50%); transform: scaleX(0); transform-origin: left; transition: transform var(--tempo) var(--curva); }
 .cartao:hover .cartao__faixa, .cartao:focus-within .cartao__faixa { transform: scaleX(1); }
-.selo { position: absolute; top: var(--esp-3); left: var(--esp-3); z-index: 1; padding: 2px var(--esp-2); border-radius: 6px; font-size: .75rem; font-weight: 700; letter-spacing: .04em; background: rgba(255,255,255,.92); color: var(--cor-texto); }
-.selo--oficial { background: var(--everest-bordo); color: #fff; }
+/* selo do anúncio: ver .selo-anuncio em grade_ardos.css */
 .cartao__corpo { display: flex; flex-direction: column; gap: var(--esp-2); padding: var(--esp-4) var(--esp-5) var(--esp-5); flex: 1; }
 .cartao__ref { font-size: .78rem; letter-spacing: .1em; color: var(--cor-texto-suave); }
 .cartao__nome { font-size: 1.2rem; margin: 0; }

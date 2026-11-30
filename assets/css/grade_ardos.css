@@ -1,7 +1,7 @@
-/* grade_ardos · v1.0.0 — design system da loja (decisão de Victor, 30/11/2026)
+/* grade_ardos · v1.1.0 — design system da loja (decisão de Victor, 30/11/2026)
  * Arquitetura da página do produto: diagramação produto/galeria, fotos e miniaturas, zoom,
  * tamanhos clicáveis (contador, remoção, dica), lista por atleta, tabela de medidas (HUD e página)
- * e a rolagem horizontal das tabelas.
+ * a rolagem horizontal das tabelas e o selo do anúncio (.selo-anuncio).
  * Fora daqui: a animação do cartão do produto na vitrine (loja.css), versionada por página ou tipo de produto.
  * Depende dos tokens de tokens.css e dos botões/avisos de loja.css.
  */
@@ -127,6 +127,15 @@
 .opcional { font-weight: 500; font-style: normal; }
 .resumo-linha { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--esp-3); padding: var(--esp-4); margin-top: var(--esp-4); background: var(--cor-fundo-suave); border-radius: var(--raio); }
 .resumo-linha strong { color: var(--everest-azul); }
+
+/* ---------- Selo do anúncio (grade_ardos) ----------
+ * Pílula de descrição do anúncio ("Imagem ilustrativa", "Lançado na escola"...).
+ * Fica ACIMA do cartão, alinhada à direita; só a metade de baixo encosta no canto da foto,
+ * sem cobrir a área do produto. O cartão-pai precisa de position: relative e overflow: visible.
+ * Mesmo comportamento em celular e computador.
+ */
+.selo-anuncio { position: absolute; top: -12px; right: 14px; z-index: 3; max-width: calc(100% - 28px); padding: 3px 12px; border: 1px solid var(--cor-linha); border-radius: 999px; background: #fff; color: var(--everest-azul); font-size: .74rem; font-weight: 700; letter-spacing: .03em; line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-shadow: 0 2px 8px rgba(16,23,45,.12); pointer-events: none; }
+.selo-anuncio--oficial { background: var(--everest-bordo); border-color: var(--everest-bordo); color: #fff; }
 
 /* ---------- Responsivo (grade_ardos) ---------- */
 @media (max-width: 1024px) {

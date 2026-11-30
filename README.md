@@ -1,4 +1,4 @@
-# Loja oficial Colégio Everest × ARDOS · v0.6.0 (teste)
+# Loja oficial Colégio Everest × ARDOS · v0.6.1 (teste)
 
 Loja de uniformes esportivos personalizados do Colégio Everest, produzidos e vendidos pela ARDOS.
 **Versão de teste:** nada é enviado nem cobrado. Todos os produtos usam o valor de teste R$ 100,00; preços reais, tabela de medidas e data de retirada ainda não estão definidos.
@@ -29,7 +29,7 @@ python3 -m http.server 8000
 ```
 
 ## Design system: grade_ardos
-A página do produto é o componente **grade_ardos · v1.0.0** (galeria com zoom, tamanhos clicáveis, lista por atleta, tabela de medidas e a diagramação delas). Ficam em `assets/js/grade_ardos/` e `assets/css/grade_ardos.css`. A animação do cartão na vitrine fica fora, versionada por página ou tipo de produto. Detalhes: `docs/DESIGN_SYSTEM_GRADE_ARDOS.md`.
+A página do produto é o componente **grade_ardos · v1.1.0** (galeria com zoom, tamanhos clicáveis, lista por atleta, tabela de medidas e a diagramação delas). Ficam em `assets/js/grade_ardos/` e `assets/css/grade_ardos.css`. A animação do cartão na vitrine fica fora, versionada por página ou tipo de produto. Detalhes: `docs/DESIGN_SYSTEM_GRADE_ARDOS.md`.
 
 ## Onde mexer
 | Quero mudar | Arquivo |

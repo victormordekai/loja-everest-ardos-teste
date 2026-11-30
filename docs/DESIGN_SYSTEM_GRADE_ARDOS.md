@@ -1,4 +1,4 @@
-# grade_ardos · v1.0.0
+# grade_ardos · v1.1.0
 
 Componente do design system da Loja oficial Colégio Everest × ARDOS.
 Nome e escopo definidos por Victor em 30/11/2026.
@@ -15,6 +15,7 @@ Nome e escopo definidos por Victor em 30/11/2026.
 | Lista por atleta | Linha por pessoa: tamanho, nome, número, posição, calção, cor/variante; validação; leitura para rascunho | `assets/js/grade_ardos/lista_atletas.js` |
 | Tabela de medidas | Infantil / Adulto / Feminino (abrir uma fecha a anterior), no painel (HUD) e em página própria, com rolagem horizontal e primeira coluna fixa no celular | `assets/js/grade_ardos/tabela_medidas.js` |
 | Diagramação | Layout produto/galeria, pedido em largura total, estados dos tamanhos, lista por atleta, HUD e tabelas | `assets/css/grade_ardos.css` |
+| Selo do anúncio | Pílula de descrição ("Imagem ilustrativa", "Lançado na escola"): fica acima do cartão, alinhada à direita, encostando só no canto da foto, sem cobrir o produto; igual em celular e computador. Uso: `<span class="selo-anuncio">` (ou `selo-anuncio--oficial`) como filho direto do cartão, que precisa de `position: relative` e `overflow: visible` | `assets/css/grade_ardos.css` |
 
 ## O que fica fora
 
@@ -39,7 +40,8 @@ Nome e escopo definidos por Victor em 30/11/2026.
 
 - Rótulo: `grade_ardos · vMAIOR.MENOR.CORREÇÃO`, no cabeçalho de `grade_ardos.js` e `grade_ardos.css`.
 - Mudança de comportamento ou de diagramação sobe o MENOR; correção sem mudança visível sobe a CORREÇÃO; quebra de marcação (`data-*`) ou da API sobe o MAIOR.
-- A versão do componente é independente da versão da loja (a loja v0.6.0 usa grade_ardos v1.0.0).
+- A versão do componente é independente da versão da loja (a loja v0.6.1 usa grade_ardos v1.1.0).
+- v1.1.0 (30/11/2026): selo do anúncio passa a ficar acima da foto (pedido de Victor).
 
 ## Nomes parecidos (não confundir)
 
