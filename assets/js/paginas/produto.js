@@ -77,15 +77,18 @@
       if (!vende) { alvo.append(el('span', { text: rotulo })); return; }
       const chip = el('button', { type: 'button', class: 'tamanho-chip', dataset: { valor: valorDe(t), rotulo }, 'aria-label': `Adicionar tamanho ${rotulo} à grade` },
         el('span', { text: rotulo }), el('sup', { class: 'tamanho-chip__conta', 'aria-hidden': 'true' }));
-      chip.addEventListener('click', () => colocarTamanho(valorDe(t)));
-      alvo.append(chip);
+      const remover = el('button', { type: 'button', class: 'tamanho-remover', tabindex: '-1', 'aria-label': `Remover uma peça ${rotulo} da grade`, text: '×' });
+      const item = el('span', { class: 'tamanho-item' }, chip, remover);
+      ligarRemocao(item, chip, remover, valorDe(t), rotulo);
+      chip.addEventListener('click', () => { if (ignorarClique) { ignorarClique = false; return; } colocarTamanho(valorDe(t)); });
+      alvo.append(item);
     });
   });
   if (vende) {
     $('[data-dica-tamanhos]').hidden = false;
     // Dica flutuante: abre suave ao passar o mouse (ou focar pelo teclado) num tamanho
     const dica = el('div', { class: 'tamanho-dica', id: 'dica-tamanhos', role: 'tooltip',
-      text: 'Clique no tamanho para incluir uma peça na grade. Depois, desça até "Monte seu pedido" para completar nome e número.' });
+      text: 'Clique no tamanho para incluir uma peça na grade. Segure o tamanho para remover uma peça. Depois, desça até "Monte seu pedido" para completar nome e número.' });
     document.body.append(dica);
     const mostrarDica = chip => {
       const r = chip.getBoundingClientRect();
@@ -105,6 +108,71 @@
     });
     window.addEventListener('scroll', esconderDica, { passive: true });
     document.addEventListener('keydown', ev => { if (ev.key === 'Escape') esconderDica(); });
+  }
+
+  // ---------- Remoção pelo próprio tamanho ----------
+  // Segurar um tamanho já escolhido: ele fica vermelho e aparece a bolinha (×). Ao soltar, o vermelho
+  // fica 1 segundo à espera do toque na bolinha. Ao remover, o tamanho treme, perde uma peça e volta
+  // ao azul (ou ao cinza, se não sobrou nenhuma). No teclado: Delete ou Backspace sobre o tamanho.
+  let ignorarClique = false;
+  const SEGURAR_MS = 450, VERMELHO_MS = 1000;
+  function ligarRemocao(item, chip, remover, valor, rotulo) {
+    let timerSegurar = null, timerDesarmar = null;
+    const armado = () => item.classList.contains('armado');
+    const desarmar = () => { item.classList.remove('armado'); chip.classList.remove('tamanho-chip--armado'); remover.setAttribute('tabindex', '-1'); };
+    const agendarDesarme = () => { clearTimeout(timerDesarmar); timerDesarmar = setTimeout(desarmar, VERMELHO_MS); };
+    const armar = () => {
+      $$('.tamanho-item.armado').forEach(outro => { if (outro !== item) outro.querySelector('.tamanho-chip').dispatchEvent(new CustomEvent('tamanho:desarmar')); });
+      item.classList.add('armado'); chip.classList.add('tamanho-chip--armado'); remover.setAttribute('tabindex', '0');
+      ignorarClique = true;
+      const dica = $('#dica-tamanhos'); if (dica) dica.classList.remove('visivel');
+    };
+    chip.addEventListener('tamanho:desarmar', () => { clearTimeout(timerDesarmar); desarmar(); });
+    chip.addEventListener('pointerdown', ev => {
+      if (ev.button !== 0 || !chip.classList.contains('tamanho-chip--ativo')) return;
+      clearTimeout(timerDesarmar);
+      timerSegurar = setTimeout(armar, SEGURAR_MS);
+    });
+    const soltar = () => { clearTimeout(timerSegurar); if (armado()) agendarDesarme(); };
+    ['pointerup', 'pointerleave', 'pointercancel'].forEach(t => chip.addEventListener(t, soltar));
+    chip.addEventListener('contextmenu', ev => ev.preventDefault());   // segurar no celular não abre menu
+    remover.addEventListener('pointerenter', () => clearTimeout(timerDesarmar));
+    remover.addEventListener('pointerleave', () => { if (armado()) agendarDesarme(); });
+    remover.addEventListener('focus', () => clearTimeout(timerDesarmar));
+    remover.addEventListener('click', () => { clearTimeout(timerDesarmar); removerTamanho(valor, rotulo, item); chip.focus(); });
+    chip.addEventListener('keydown', ev => {
+      if ((ev.key === 'Delete' || ev.key === 'Backspace') && chip.classList.contains('tamanho-chip--ativo')) { ev.preventDefault(); removerTamanho(valor, rotulo, item); }
+    });
+  }
+
+  /** Remove uma peça daquele tamanho: prefere a última linha sem nome e número; oferece "Desfazer". */
+  function removerTamanho(valor, rotulo, item) {
+    const linhas = $$('.pessoa', caixa).filter(l => l.querySelector('[name="tamanho"]').value === valor);
+    if (!linhas.length) return;
+    const vazia = linhas.slice().reverse().find(l => !l.querySelector('[name="nome"]')?.value && !l.querySelector('[name="numero"]')?.value);
+    const alvo = vazia || linhas[linhas.length - 1];
+    const indice = $$('.pessoa', caixa).indexOf(alvo);
+    const dados = LOJA.pessoas.lerBruto(alvo);
+    const chip = item.querySelector('.tamanho-chip');
+    item.classList.add('saindo');
+    setTimeout(() => {
+      item.classList.remove('saindo', 'armado'); chip.classList.remove('tamanho-chip--armado');
+      item.querySelector('.tamanho-remover').setAttribute('tabindex', '-1');
+      if ($$('.pessoa', caixa).length > 1) alvo.remove();
+      else { alvo.querySelectorAll('input').forEach(i => { i.value = ''; }); alvo.querySelector('[name="tamanho"]').value = ''; }
+      atualizar();
+      const desfazer = el('button', { type: 'button', class: 'botao botao--texto', text: 'Desfazer' });
+      desfazer.addEventListener('click', () => {
+        const linhaVazia = $$('.pessoa', caixa).length === 1 && !LOJA.pessoas.lerBruto($('.pessoa', caixa)).tamanho;
+        if (linhaVazia) $('.pessoa', caixa).remove();
+        const nova = adicionarPessoa(dados, false);
+        const referencia = $$('.pessoa', caixa)[indice];
+        if (referencia && referencia !== nova) caixa.insertBefore(nova, referencia);
+        atualizar();
+      });
+      sucesso.textContent = '';
+      sucesso.append(`Uma peça ${rotulo} saiu da grade. `, desfazer);
+    }, LOJA.reduzirMovimento() ? 0 : 450);
   }
 
   // Painel (HUD) da tabela de medidas

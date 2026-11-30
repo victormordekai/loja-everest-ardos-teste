@@ -315,6 +315,18 @@ html.com-abertura .abertura { display: block; position: fixed; inset: 0; z-index
 /* tamanhos clicáveis na página do produto */
 .tamanho-chip { position: relative; min-width: 44px; min-height: 36px; padding: 2px 10px; border-radius: 6px; border: 1px solid var(--cor-linha); background: var(--cor-fundo-suave); font: inherit; font-size: .85rem; font-weight: 700; color: var(--cor-texto); cursor: pointer; transition: background var(--tempo-rapido), border-color var(--tempo-rapido), color var(--tempo-rapido), transform var(--tempo-rapido) var(--curva); }
 .etiquetas .tamanho-chip span { padding: 0; border: 0; background: none; border-radius: 0; font-size: inherit; }
+/* remoção pelo tamanho: segurar = vermelho + bolinha (×); remover = tremida e volta ao azul/cinza */
+.etiquetas .tamanho-item { position: relative; display: inline-flex; padding: 0; border: 0; background: none; border-radius: 0; font-size: inherit; }
+.tamanho-chip { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; touch-action: manipulation; }
+.tamanho-chip.tamanho-chip--armado { background: #fde8e8; border-color: var(--everest-bordo); color: var(--everest-bordo); box-shadow: inset 0 0 0 1px var(--everest-bordo); }
+.tamanho-chip--armado .tamanho-chip__conta { color: var(--everest-bordo); }
+.tamanho-remover { position: absolute; top: -9px; right: -9px; z-index: 2; width: 22px; height: 22px; padding: 0; display: grid; place-items: center; border: 2px solid #fff; border-radius: 50%; background: var(--everest-bordo); color: #fff; font: 700 14px/1 var(--fonte-texto); cursor: pointer;
+  opacity: 0; transform: scale(.4); pointer-events: none; transition: opacity var(--tempo-rapido) var(--curva), transform var(--tempo) var(--curva); box-shadow: 0 2px 6px rgba(0,0,0,.2); }
+.tamanho-remover::before { content: ""; position: absolute; inset: -11px; } /* área de toque maior */
+.tamanho-item.armado .tamanho-remover { opacity: 1; transform: scale(1); pointer-events: auto; }
+.tamanho-item.saindo .tamanho-chip { background: #fbe3e3; border-color: #e9a2a4; color: var(--everest-bordo); animation: tremer .45s ease-in-out; }
+.tamanho-item.saindo .tamanho-remover { opacity: 0; transform: scale(.4); }
+@keyframes tremer { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-3px); } 40% { transform: translateX(3px); } 60% { transform: translateX(-2px); } 80% { transform: translateX(2px); } }
 .tamanho-chip:hover { border-color: var(--everest-azul); }
 .tamanho-chip:active { transform: scale(.94); }
 .tamanho-chip--ativo { background: #dfe6f7; border-color: var(--everest-azul); color: var(--everest-azul); box-shadow: inset 0 0 0 1px var(--everest-azul); }
