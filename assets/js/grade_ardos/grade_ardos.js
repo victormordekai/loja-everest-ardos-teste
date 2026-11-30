@@ -1,4 +1,4 @@
-/* grade_ardos · v1.1.0 — componente do design system da loja (decisão de Victor, 30/11/2026)
+/* grade_ardos · v1.2.0 — componente do design system da loja (decisão de Victor, 30/11/2026)
  *
  * grade_ardos é a arquitetura da página do produto:
  *   galeria.js        foto principal, miniaturas ("Foto em breve") e zoom por mouse ou toque
@@ -17,6 +17,6 @@
   'use strict';
   const LOJA = window.LOJA = window.LOJA || {};
   LOJA.gradeArdos = LOJA.gradeArdos || {};
-  LOJA.gradeArdos.versao = 'v1.1.0';
+  LOJA.gradeArdos.versao = 'v1.2.0';
   LOJA.gradeArdos.nome = 'grade_ardos';
 })();
