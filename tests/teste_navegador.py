@@ -169,6 +169,8 @@ with sync_playwright() as p:
     pg.on("pageerror", lambda e: erros5.append(str(e)))
     pg.goto(BASE + "pages/produto.html#kit-oficial-everest"); pg.wait_for_timeout(300)
     chip_m = '[data-tam-adulto] .tamanho-chip[data-valor="M"]'
+    ga = pg.evaluate("[LOJA.gradeArdos.nome, LOJA.gradeArdos.versao, ['galeria','pedido','atletas','medidas'].every(k => !!LOJA.gradeArdos[k])]")
+    checar(ga == ["grade_ardos", "v1.0.0", True], f"componente grade_ardos v1.0.0 com galeria, pedido, atletas e medidas ({ga})")
     pg.hover(chip_m); pg.wait_for_timeout(450)
     dica_ok = pg.eval_on_selector("#dica-tamanhos", "d => getComputedStyle(d).opacity === '1' && d.textContent.includes('Monte seu pedido')")
     cor = pg.eval_on_selector("#dica-tamanhos", "d => getComputedStyle(d).color")

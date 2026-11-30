@@ -1,4 +1,4 @@
-/* GRADE DE PESSOAS — linha "uma peça por pessoa", no padrão da Grade Web do Portal Champions ARDOS
+/* grade_ardos · lista por atleta — linha "uma peça por pessoa", no padrão da Grade Web do Portal Champions ARDOS
  * Usada na página do produto (várias pessoas no mesmo pedido) e na compra coletiva (várias equipes).
  */
 (function () {
@@ -128,4 +128,6 @@
   }
 
   LOJA.pessoas = { criarLinha, renumerar, lerLinha, lerBruto, validarLinha, descrever };
+  LOJA.gradeArdos = LOJA.gradeArdos || {};
+  LOJA.gradeArdos.atletas = LOJA.pessoas;
 })();

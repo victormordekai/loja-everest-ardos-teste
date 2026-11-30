@@ -4,9 +4,9 @@
  */
 window.LOJA = window.LOJA || {};
 window.LOJA.config = Object.freeze({
-  versao: 'v0.5.3',
+  versao: 'v0.6.0',
   ambiente: 'TESTE',                 // TESTE: nada é enviado nem cobrado
-  dataVersao: '26/11/2026',
+  dataVersao: '30/11/2026',
 
   // Pagamento dividido (pedido de Victor, 26/11/2026)
   maxLinksPorCobranca: 3,            // até 3 cartões/links por cobrança

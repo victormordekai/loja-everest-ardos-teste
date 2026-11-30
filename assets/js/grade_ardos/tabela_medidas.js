@@ -1,4 +1,4 @@
-/* TABELA DE MEDIDAS — monta Infantil / Adulto / Feminino em qualquer recipiente
+/* grade_ardos · tabela de medidas — monta Infantil / Adulto / Feminino em qualquer recipiente
  * Usada no painel (HUD) da página do produto e na página tabela_de_medidas.html.
  * Abrir uma faixa fecha a anterior. Dados em assets/js/dados/medidas.js.
  */
@@ -77,5 +77,24 @@
       el('ul', { class: 'medidas__avisos' }, M.aviso.map(a => el('li', { text: a }))));
   }
 
-  LOJA.tabelaMedidas = { montar };
+  /** Painel (HUD): [data-abrir-medidas] abre o <dialog data-hud-medidas>; fecha no ×, no Esc e no clique fora. */
+  function ligarHud() {
+    const hud = LOJA.$('[data-hud-medidas]');
+    const botao = LOJA.$('[data-abrir-medidas]');
+    if (!hud || !botao) return;
+    let montado = false;
+    botao.addEventListener('click', () => {
+      if (!montado) { montar(hud.querySelector('[data-medidas]')); montado = true; }
+      if (hud.showModal) hud.showModal(); else hud.setAttribute('open', '');
+      hud.querySelector('.medidas__faixas button').focus();
+    });
+    const fechar = () => { if (hud.close) hud.close(); else hud.removeAttribute('open'); };
+    LOJA.$('[data-fechar-medidas]').addEventListener('click', fechar);
+    hud.addEventListener('click', ev => { if (ev.target === hud) fechar(); });
+    hud.addEventListener('close', () => botao.focus());
+  }
+
+  LOJA.tabelaMedidas = { montar, ligarHud };
+  LOJA.gradeArdos = LOJA.gradeArdos || {};
+  LOJA.gradeArdos.medidas = LOJA.tabelaMedidas;
 })();
