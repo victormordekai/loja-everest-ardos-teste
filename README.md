@@ -1,13 +1,13 @@
-# Loja oficial Colégio Everest × ARDOS · v0.6.2 (teste)
+# Loja oficial Colégio Everest × ARDOS · v0.6.3 (teste)
 
 Loja de uniformes esportivos personalizados do Colégio Everest, produzidos e vendidos pela ARDOS.
-**Versão de teste:** nada é enviado nem cobrado. Todos os produtos usam o valor de teste R$ 100,00; preços reais, tabela de medidas e data de retirada ainda não estão definidos.
+**Versão de teste:** nada é enviado nem cobrado. À venda, só o Kit Oficial, a R$ 220,00 (Rafael, 18/12/2026, igual ao `loja_ardos_beta` 001.31). Os demais produtos são lançamentos futuros: imagem genérica "FOTO EM BREVE" (a mesma do `loja_ardos_beta`), sem valor ("Valor sob consulta") e fora do carrinho. Tabela de medidas feminina e data de retirada ainda não estão definidas.
 
 ## Situação dos produtos (`situacao` em `produtos.js`)
 | Situação | Na vitrine | Venda |
 |---|---|---|
 | `disponivel` | Normal | Sim |
-| `em-desenvolvimento` | Foto em cinza e afastada, com "Produto em desenvolvimento · Em breve, descrições e valores atualizados." | Só na versão de teste (`vendaEmDesenvolvimentoNoTeste`) |
+| `em-desenvolvimento` | Imagem "FOTO EM BREVE" (`imagem.tipo: 'foto-em-breve'`), selo "Em desenvolvimento", aviso "Produto em desenvolvimento · Em breve: lançamento futuro." e "Valor sob consulta" | Não (`vendaEmDesenvolvimentoNoTeste: false`) |
 | `indisponivel` | Foto em cinza, com "Produto sem estoque ou fora do catálogo" | Nunca |
 
 Para lançar um produto: troque a foto, preencha `precoCentavos`, apague `precoTeste` e mude `situacao` para `disponivel`.

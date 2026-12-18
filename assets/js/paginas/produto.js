@@ -19,11 +19,13 @@
   produto.composicao.forEach(c => $('[data-composicao]').append(el('li', { text: c })));
   // grade_ardos · galeria (fotos, miniaturas e zoom)
   LOJA.gradeArdos.galeria.montar(produto);
-  $('[data-foto-aviso]').textContent = produto.imagem.tipo === 'mockup'
-    ? 'Imagem ilustrativa (mockup neutro). A foto do produto com a arte do Colégio Everest entra aqui.'
-    : 'Imagem ilustrativa. A produção segue a arte aprovada.';
+  $('[data-foto-aviso]').textContent = produto.imagem.tipo === 'foto-em-breve'
+    ? 'Foto do produto em breve.'
+    : produto.imagem.tipo === 'mockup'
+      ? 'Imagem ilustrativa (mockup neutro). A foto do produto com a arte do Colégio Everest entra aqui.'
+      : 'Imagem ilustrativa. A produção segue a arte aprovada.';
   const preco = $('[data-preco]');
-  preco.textContent = LOJA.textoPreco(produto) + (Number.isInteger(produto.precoCentavos) ? ' por peça' : '');
+  preco.textContent = LOJA.textoPreco(produto) + (Number.isInteger(produto.precoCentavos) ? (produto.composicao.length > 1 ? ' o kit' : ' por peça') : '');
   if (!Number.isInteger(produto.precoCentavos) || produto.precoTeste) preco.classList.add('preco--pendente');
   const M = LOJA.config.mensagens; const situacao = $('[data-situacao]');
   if (produto.situacao === 'em-desenvolvimento') { situacao.hidden = false; situacao.textContent = `${M.emDesenvolvimento}. ${M.emDesenvolvimentoDetalhe}` + (LOJA.podeVender(produto) ? ' Nesta versão de teste, você já pode montar o pedido.' : ''); }

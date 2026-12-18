@@ -4,20 +4,20 @@
  */
 window.LOJA = window.LOJA || {};
 window.LOJA.config = Object.freeze({
-  versao: 'v0.6.2',
+  versao: 'v0.6.3',
   ambiente: 'TESTE',                 // TESTE: nada é enviado nem cobrado
-  dataVersao: '30/11/2026',
+  dataVersao: '18/12/2026',
 
   // Pagamento dividido (pedido de Victor, 26/11/2026)
   maxLinksPorCobranca: 3,            // até 3 cartões/links por cobrança
   valorMinimoPorLinkCentavos: 100,   // R$ 1,00 — mínimo real depende do meio de pagamento: PENDENTE
   parcelasMaximasCartao: null,       // PENDENTE (o Clube Curitibano usa até 6x; não vale para este cliente sem decisão)
 
-  // Produtos em desenvolvimento podem ser comprados só na versão de teste (para validar pedidos).
-  vendaEmDesenvolvimentoNoTeste: true,
+  // Lançamentos futuros não entram no carrinho, nem no teste (Victor, 18/12/2026: só o kit oficial à venda).
+  vendaEmDesenvolvimentoNoTeste: false,
   mensagens: {
     emDesenvolvimento: 'Produto em desenvolvimento',
-    emDesenvolvimentoDetalhe: 'Em breve, descrições e valores atualizados.',
+    emDesenvolvimentoDetalhe: 'Em breve: lançamento futuro.',
     indisponivel: 'Produto sem estoque ou fora do catálogo'
   },
 

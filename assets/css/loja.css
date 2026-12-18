@@ -192,6 +192,10 @@ html.com-abertura .abertura { display: block; position: fixed; inset: 0; z-index
 /* produto em desenvolvimento / fora do catálogo: foto em cinza, afastada, com aviso por cima */
 .cartao--em-breve .cartao__midia img { filter: grayscale(1) contrast(.9); opacity: .55; transform: scale(.84); }
 .cartao--em-breve:hover .cartao__midia img { transform: scale(.88); opacity: .7; }
+/* Imagem genérica "FOTO EM BREVE" (a mesma do loja_ardos_beta): já é cinza; ocupa a área toda, sem filtro nem afastamento. */
+.cartao__midia--em-breve { background: #3a3a3a; }
+.cartao--em-breve .cartao__midia img.foto-em-breve, .cartao--em-breve:hover .cartao__midia img.foto-em-breve { object-fit: contain; filter: none; opacity: 1; transform: none; }
+.cartao__midia--em-breve .cartao__aviso { bottom: var(--esp-2); }
 .cartao__aviso { position: absolute; left: var(--esp-3); right: var(--esp-3); bottom: var(--esp-4); z-index: 1; display: grid; gap: 2px; padding: var(--esp-2) var(--esp-3); border-radius: 8px; background: rgba(255,255,255,.94); color: var(--cor-texto); font-size: .82rem; text-align: center; box-shadow: var(--sombra); }
 .cartao__aviso strong { color: var(--everest-azul); font-size: .9rem; }
 .cartao--indisponivel .cartao__aviso strong { color: var(--everest-bordo); }

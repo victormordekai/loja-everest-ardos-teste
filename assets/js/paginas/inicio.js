@@ -88,7 +88,7 @@
   let filtroAtual = 'todos';
 
   function precoTexto(produto) {
-    if (!Number.isInteger(produto.precoCentavos)) return el('span', { class: 'preco preco--pendente', text: 'Preço a definir' });
+    if (!Number.isInteger(produto.precoCentavos)) return el('span', { class: 'preco preco--pendente', text: LOJA.textoPreco(produto) });
     return el('span', { class: 'preco' }, LOJA.divisao.formatarBRL(produto.precoCentavos),
       produto.precoTeste ? el('small', { class: 'preco__nota', text: 'valor de teste' }) : null);
   }
@@ -102,12 +102,12 @@
   }
 
   function cartaoProduto(produto) {
-    const seloTexto = produto.selo || (produto.imagem.tipo === 'mockup' ? 'Imagem ilustrativa' : null);
+    const seloTexto = produto.selo || (produto.imagem.tipo === 'mockup' ? 'Imagem ilustrativa' : produto.situacao === 'em-desenvolvimento' ? 'Em desenvolvimento' : null);
     const classeSituacao = produto.situacao === 'em-desenvolvimento' ? ' cartao--em-breve' : produto.situacao === 'indisponivel' ? ' cartao--em-breve cartao--indisponivel' : '';
     return el('article', { class: 'cartao' + classeSituacao + (produto.lancamento ? ' card_lancamento' : ''), dataset: { categoria: produto.categoria, chave: produto.slug } },
       seloTexto ? el('span', { class: 'selo-anuncio' + (produto.selo ? ' selo-anuncio--oficial' : ''), text: seloTexto }) : null,
-      el('div', { class: 'cartao__midia' + (produto.imagem.fundo === 'claro' ? ' cartao__midia--clara' : '') },
-        el('img', { src: LOJA.imagemProduto(produto), alt: produto.imagem.alt, loading: 'lazy', decoding: 'async', width: '800', height: '600' }),
+      el('div', { class: 'cartao__midia' + (produto.imagem.fundo === 'claro' ? ' cartao__midia--clara' : '') + (produto.imagem.tipo === 'foto-em-breve' ? ' cartao__midia--em-breve' : '') },
+        el('img', { class: produto.imagem.tipo === 'foto-em-breve' ? 'foto-em-breve' : null, src: LOJA.imagemProduto(produto), alt: produto.imagem.alt, loading: 'lazy', decoding: 'async', width: '800', height: '600' }),
         avisoSituacao(produto),
         el('span', { class: 'cartao__faixa', 'aria-hidden': 'true' })),
       el('div', { class: 'cartao__corpo' },

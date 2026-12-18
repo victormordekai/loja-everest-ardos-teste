@@ -3,7 +3,8 @@
  *   'disponivel'          à venda
  *   'em-desenvolvimento'  aparece em cinza com o aviso "em breve"; só é vendido na versão de teste
  *   'indisponivel'        aparece em cinza com "sem estoque ou fora do catálogo"; nunca é vendido
- * precoTeste=true: o preço é o valor de teste (R$ 100,00), não o preço real.
+ * precoTeste=true: o preço é o valor de teste, não o preço real.
+ * imagem.tipo='foto-em-breve': imagem genérica "FOTO EM BREVE" (a mesma do loja_ardos_beta); sem valor exibido.
  * Para trocar a foto: substituir o arquivo em assets/img/produtos/ com o mesmo nome
  * (ou mudar "imagem.src") e trocar "imagem.tipo" para "foto".
  * Lançamento: lancamento=true põe o produto no hero da página inicial e dá ao cartão a classe
@@ -35,8 +36,8 @@ window.LOJA.produtos = Object.freeze([
     ref: 'KT · MC + CL',
     nome: 'Kit Oficial Colégio Everest × ARDOS',
     categoria: 'kits',
-    resumo: 'Camisa manga curta e calção com a arte oficial do Colégio Everest. Já lançado na escola.',
-    descricao: 'O uniforme oficial desenvolvido pela ARDOS para o Colégio Everest: camisa manga curta e calção, personalizados com nome e número.',
+    resumo: 'Uniforme Premium: Camisa manga curta e calção Everest. JÁ DISPONÍVEL! Produto em lançamento, arte oficial do Colégio Everest temporada 2027.',
+    descricao: 'Uniforme Premium: Camisa manga curta e calção Everest. JÁ DISPONÍVEL! Produto em lançamento, arte oficial do Colégio Everest temporada 2027. Camisa manga curta e calção personalizados com nome e número.',
     composicao: ['Camisa manga curta (MC)', 'Calção (CL)'],
     imagem: { src: 'kit-oficial-everest.webp', tipo: 'arte', fundo: 'claro',
       alt: 'Kit oficial: camisa azul-marinho com pinceladas bordô e brancas, frente e costas com nome e número 6, e calção azul-marinho com número 6.' },
@@ -44,8 +45,8 @@ window.LOJA.produtos = Object.freeze([
     lancamento: true,             // aparece no hero da página inicial (vários = carrossel)
     situacao: 'disponivel',
     fotos: [],
-    precoCentavos: 10000,
-    precoTeste: true,
+    precoCentavos: 22000,           // R$ 220,00 (Rafael, 18/12/2026 11:27; igual ao loja_ardos_beta 001.31)
+    precoTeste: false,
     campos: ['tamanho', 'nome', 'numero', 'posicao', 'tamCalcao', 'variante'],
     rotuloTamanho: 'Camisa',
     variantes: ['PADRÃO DA ARTE'],
@@ -61,11 +62,10 @@ window.LOJA.produtos = Object.freeze([
     descricao: 'Camisa manga longa e calção com a identidade do Colégio Everest. A arte final segue o padrão aprovado pela escola.',
     composicao: ['Camisa manga longa (ML)', 'Calção (CL)'],
     situacao: 'em-desenvolvimento',
-    imagem: { src: 'kit-manga-longa.webp', tipo: 'mockup', fundo: 'estudio',
-      alt: 'Mockup neutro do kit manga longa: camisa branca de manga longa e calção branco, frente e costas.' },
+    imagem: { src: '_foto-em-breve.webp', tipo: 'foto-em-breve', alt: 'Foto em breve' },
     fotos: [],
-    precoCentavos: 10000,
-    precoTeste: true,
+    precoCentavos: null,           // lançamento futuro: sem valor na vitrine
+    precoTeste: false,
     campos: ['tamanho', 'nome', 'numero', 'posicao', 'tamCalcao', 'variante'],
     rotuloTamanho: 'Camisa',
     variantes: ['PADRÃO DA ARTE'],
@@ -80,11 +80,10 @@ window.LOJA.produtos = Object.freeze([
     descricao: 'Camisa babylook com a identidade do Colégio Everest, para atletas e torcida.',
     composicao: ['Camisa babylook (BL)'],
     situacao: 'em-desenvolvimento',
-    imagem: { src: 'camisa-babylook.webp', tipo: 'mockup', fundo: 'estudio',
-      alt: 'Mockup neutro da camisa babylook branca, frente e costas.' },
+    imagem: { src: '_foto-em-breve.webp', tipo: 'foto-em-breve', alt: 'Foto em breve' },
     fotos: [],
-    precoCentavos: 10000,
-    precoTeste: true,
+    precoCentavos: null,           // lançamento futuro: sem valor na vitrine
+    precoTeste: false,
     campos: ['tamanho', 'nome', 'numero', 'variante'],
     rotuloTamanho: 'Tamanho',
     variantes: ['PADRÃO DA ARTE'],
@@ -99,11 +98,10 @@ window.LOJA.produtos = Object.freeze([
     descricao: 'Regata com a identidade do Colégio Everest, para modalidades de quadra e treinos.',
     composicao: ['Regata (REG)'],
     situacao: 'em-desenvolvimento',
-    imagem: { src: 'camisa-regata.webp', tipo: 'mockup', fundo: 'estudio',
-      alt: 'Mockup neutro da camisa regata cinza com recortes laterais, frente e costas.' },
+    imagem: { src: '_foto-em-breve.webp', tipo: 'foto-em-breve', alt: 'Foto em breve' },
     fotos: [],
-    precoCentavos: 10000,
-    precoTeste: true,
+    precoCentavos: null,           // lançamento futuro: sem valor na vitrine
+    precoTeste: false,
     campos: ['tamanho', 'nome', 'numero', 'posicao', 'variante'],
     rotuloTamanho: 'Tamanho',
     variantes: ['PADRÃO DA ARTE'],
@@ -118,11 +116,10 @@ window.LOJA.produtos = Object.freeze([
     descricao: 'Calção esportivo com a identidade do Colégio Everest, vendido separadamente.',
     composicao: ['Calção (CL)'],
     situacao: 'em-desenvolvimento',
-    imagem: { src: 'calcao.webp', tipo: 'mockup', fundo: 'estudio',
-      alt: 'Mockup do calção preto com vivo amarelo nas laterais, frente e costas.' },
+    imagem: { src: '_foto-em-breve.webp', tipo: 'foto-em-breve', alt: 'Foto em breve' },
     fotos: [],
-    precoCentavos: 10000,
-    precoTeste: true,
+    precoCentavos: null,           // lançamento futuro: sem valor na vitrine
+    precoTeste: false,
     campos: ['tamanho', 'numero', 'variante'],
     rotuloTamanho: 'Tamanho',
     variantes: ['PADRÃO DA ARTE'],
@@ -137,11 +134,10 @@ window.LOJA.produtos = Object.freeze([
     descricao: 'Calça para aquecimento e uso no dia a dia esportivo, com a identidade do Colégio Everest.',
     composicao: ['Calça (CA)'],
     situacao: 'em-desenvolvimento',
-    imagem: { src: 'calca.webp', tipo: 'mockup', fundo: 'estudio',
-      alt: 'Mockup neutro da calça branca com punho no tornozelo, frente e costas.' },
+    imagem: { src: '_foto-em-breve.webp', tipo: 'foto-em-breve', alt: 'Foto em breve' },
     fotos: [],
-    precoCentavos: 10000,
-    precoTeste: true,
+    precoCentavos: null,           // lançamento futuro: sem valor na vitrine
+    precoTeste: false,
     campos: ['tamanho', 'variante'],
     rotuloTamanho: 'Tamanho',
     variantes: ['PADRÃO DA ARTE'],
@@ -156,11 +152,10 @@ window.LOJA.produtos = Object.freeze([
     descricao: 'Corta-vento com capuz para treinos, viagens e torcida, com a identidade do Colégio Everest.',
     composicao: ['Corta-vento (CV)'],
     situacao: 'em-desenvolvimento',
-    imagem: { src: 'corta-vento.webp', tipo: 'mockup', fundo: 'estudio',
-      alt: 'Mockup neutro do corta-vento cinza com capuz e zíper, frente e costas.' },
+    imagem: { src: '_foto-em-breve.webp', tipo: 'foto-em-breve', alt: 'Foto em breve' },
     fotos: [],
-    precoCentavos: 10000,
-    precoTeste: true,
+    precoCentavos: null,           // lançamento futuro: sem valor na vitrine
+    precoTeste: false,
     campos: ['tamanho', 'nome', 'variante'],
     rotuloTamanho: 'Tamanho',
     variantes: ['PADRÃO DA ARTE'],

@@ -38,9 +38,9 @@
     return true;
   }
 
-  /** Preço para exibir: "R$ 100,00 · valor de teste", "R$ 188,00" ou "Preço a definir". */
+  /** Preço para exibir: "R$ 220,00", "R$ 100,00 · valor de teste", "Valor sob consulta" (lançamento futuro) ou "Preço a definir". */
   function textoPreco(produto) {
-    if (!Number.isInteger(produto.precoCentavos)) return 'Preço a definir';
+    if (!Number.isInteger(produto.precoCentavos)) return produto.situacao === 'em-desenvolvimento' ? 'Valor sob consulta' : 'Preço a definir';
     return LOJA.divisao.formatarBRL(produto.precoCentavos) + (produto.precoTeste ? ' · valor de teste' : '');
   }
 
